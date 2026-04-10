@@ -1,0 +1,530 @@
+@page "/"
+@using Microondas.Aplicacao.Persistencia
+@using Microondas.Aplicacao.Programas
+@using Microondas.Aplicacao.Tempo
+@implements IDisposable
+@inject IServicoAquecimentoMicroondas Servico
+@inject IRepositorioProgramasAquecimento RepositorioProgramas
+@inject IRegistroCaracteresAquecimento RegistroCaracteres
+
+<PageTitle>Micro-ondas</PageTitle>
+
+<div class="micro-page">
+    <div class="micro-chassis">
+        <div class="micro-handle" aria-hidden="true"></div>
+        <header class="micro-brand">
+            <span class="micro-brand__logo">◉</span>
+            <div class="micro-brand__text">
+                <strong>COOKMASTER</strong>
+                <small>micro-ondas digital</small>
+            </div>
+        </header>
+
+        <div class="micro-bezel">
+            <div class="micro-control-deck">
+                <section class="micro-lcd" aria-live="polite">
+                    <div class="micro-lcd__header">
+                        <span class="micro-lcd__title">DISPLAY</span>
+                        <span class="micro-led micro-led--@LedEstadoClass">@TextoEstadoLed</span>
+                    </div>
+
+                    <div class="micro-program-grid" role="group" aria-label="Seleção de programa">
+                        <span class="micro-program-label">PROGRAMA</span>
+                        <div class="micro-program-buttons">
+                            <button type="button"
+                                    class="micro-prog-btn @(ClasseBotaoProgramaAtivo(""))"
+                                    @onclick="SelecionarManual"
+                                    disabled="@SeletorProgramaDesabilitado">
+                                <span class="micro-prog-btn__name">Manual</span>
+                                <span class="micro-prog-btn__meta">tempo livre</span>
+                            </button>
+                            @foreach (var pPers in RepositorioProgramas.ObterTodos())
+                            {
+                                var idPers = pPers.Id.ToString();
+                                <div class="micro-prog-btn-wrap">
+                                    <button type="button"
+                                            class="micro-prog-btn micro-prog-btn--personalizado @(ClasseBotaoProgramaAtivo(idPers))"
+                                            @onclick="() => SelecionarProgramaPersonalizado(idPers)"
+                                            disabled="@SeletorProgramaDesabilitado">
+                                        <span class="micro-prog-btn__name">@pPers.Nome</span>
+                                        <span class="micro-prog-btn__meta">@NormalizadorTempoInformado.FormatarRelogio(pPers.DuracaoTotalSegundos) · P@pPers.Potencia · ‘@pPers.CaractereAquecimento’</span>
+                                    </button>
+                                    <button type="button"
+                                            class="micro-prog-remove"
+                                            title="Remover programa personalizado"
+                                            @onclick="() => RemoverProgramaPersonalizado(pPers.Id)"
+                                            disabled="@SeletorProgramaDesabilitado">×</button>
+                                </div>
+                            }
+                            @foreach (var prog in Servico.ListarProgramasPreDefinidos())
+                            {
+                                var idProg = prog.Id;
+                                <button type="button"
+                                        class="micro-prog-btn @(ClasseBotaoProgramaAtivo(idProg))"
+                                        @onclick="() => SelecionarProgramaPreDefinido(idProg)"
+                                        disabled="@SeletorProgramaDesabilitado">
+                                    <span class="micro-prog-btn__name">@prog.Nome</span>
+                                    <span class="micro-prog-btn__meta">@NormalizadorTempoInformado.FormatarRelogio(prog.DuracaoTotalSegundos) · P@prog.Potencia</span>
+                                </button>
+                            }
+                        </div>
+                    </div>
+
+                    @if (ProgramaPreSelecionado is { } pr)
+                    {
+                        <div class="micro-instructions" role="region" aria-label="Instruções do programa">
+                            <span class="micro-instructions__title">@pr.Alimento</span>
+                            <p class="micro-instructions__text">@pr.Instrucoes</p>
+                        </div>
+                    }
+                    else if (ProgramaPersSelecionado is { } pe)
+                    {
+                        <div class="micro-instructions" role="region" aria-label="Instruções do programa">
+                            <span class="micro-instructions__title"><em class="micro-instructions__nome-pers">@pe.Nome</em> — @pe.Alimento</span>
+                            @if (!string.IsNullOrWhiteSpace(pe.Instrucoes))
+                            {
+                                <p class="micro-instructions__text">@pe.Instrucoes</p>
+                            }
+                            else
+                            {
+                                <p class="micro-instructions__text micro-instructions__text--muted">Sem instruções adicionais.</p>
+                            }
+                        </div>
+                    }
+
+                    <div class="micro-fields">
+                        <div class="micro-field @CampoAtivoClass(CampoDigitado.Tempo)">
+                            <label for="campo-tempo">TEMPO (s)</label>
+                            <InputText id="campo-tempo"
+                                       autocomplete="off"
+                                       class="lcd-input"
+                                       @bind-Value="_campoTempo"
+                                       @bind-Value:after="AoEditarCampo"
+                                       @onfocus="@(() => _campoAtivo = CampoDigitado.Tempo)"
+                                       disabled="@CamposTempoPotenciaDesabilitados" />
+                        </div>
+                        <div class="micro-field @CampoAtivoClass(CampoDigitado.Potencia)">
+                            <label for="campo-pot">POTÊNCIA</label>
+                            <InputText id="campo-pot"
+                                       autocomplete="off"
+                                       class="lcd-input lcd-input--narrow"
+                                       @bind-Value="_campoPotencia"
+                                       @bind-Value:after="AoEditarCampo"
+                                       @onfocus="@(() => _campoAtivo = CampoDigitado.Potencia)"
+                                       disabled="@CamposTempoPotenciaDesabilitados" />
+                        </div>
+                    </div>
+
+                    <div class="micro-countdown">
+                        @if ((Servico.EstadoAtual is EstadoAquecimento.EmExecucao or EstadoAquecimento.Pausado) && Servico.SegundosRestantes is int sr)
+                        {
+                            <span class="micro-countdown__value">@NormalizadorTempoInformado.FormatarRelogio(sr)</span>
+                            <span class="micro-countdown__hint">restante</span>
+                        }
+                        else
+                        {
+                            <span class="micro-countdown__value micro-countdown__value--dim">--:--</span>
+                            <span class="micro-countdown__hint">aguardando</span>
+                        }
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Servico.MensagemValidacao))
+                    {
+                        <div class="micro-lcd__alert" role="alert">@Servico.MensagemValidacao</div>
+                    }
+                </section>
+
+                <div class="micro-keypad-hint">
+                    @if (TecladoDesabilitado && Servico.EstadoAtual == EstadoAquecimento.Ocioso && ModoProgramaAutomaticoOcioso)
+                    {
+                        <span>Teclado bloqueado — programa selecionado</span>
+                    }
+                    else
+                    {
+                        <span>Teclado ativo: <strong>@(_campoAtivo == CampoDigitado.Tempo ? "TEMPO" : "POTÊNCIA")</strong></span>
+                    }
+                </div>
+
+                <div class="micro-keypad" role="group" aria-label="Teclado numérico">
+                    @foreach (var d in Digitos)
+                    {
+                        var c = d;
+                        <button type="button" class="key key-num" @onclick="() => AdicionarDigito(c)" disabled="@TecladoDesabilitado">@d</button>
+                    }
+                    <button type="button" class="key key-back" @onclick="ApagarUltimo" disabled="@TecladoDesabilitado" title="Apagar último dígito">⌫</button>
+                </div>
+
+                <div class="micro-actions" role="group" aria-label="Controles">
+                    <button type="button" class="key key-start" @onclick="IniciarOuAcrescentarOuRetomar">
+                        <span class="key-start__main">Iniciar</span>
+                        <span class="key-start__sub">@SubtituloBotaoIniciar</span>
+                    </button>
+                    <button type="button" class="key key-stop" @onclick="PausaOuCancelar">
+                        <span class="key-stop__main">Pausa / Limpar</span>
+                        <span class="key-stop__sub">2× quando pausado = cancelar</span>
+                    </button>
+                </div>
+
+                <section class="micro-tape" aria-label="Progresso do aquecimento">
+                    <span class="micro-tape__label">SAÍDA</span>
+                    <pre class="micro-tape__text">@Servico.TextoProgresso</pre>
+                </section>
+
+                <section class="micro-cadastro" aria-label="Cadastro de programa personalizado">
+                    <h3 class="micro-cadastro__titulo">Novo programa personalizado</h3>
+                    <div class="micro-cadastro__grid">
+                        <label class="micro-cadastro__field">
+                            <span class="micro-cadastro__label">Nome *</span>
+                            <InputText class="micro-cadastro__input" autocomplete="off" @bind-Value="_cadNome" />
+                        </label>
+                        <label class="micro-cadastro__field">
+                            <span class="micro-cadastro__label">Alimento *</span>
+                            <InputText class="micro-cadastro__input" autocomplete="off" @bind-Value="_cadAlimento" />
+                        </label>
+                        <label class="micro-cadastro__field">
+                            <span class="micro-cadastro__label">Potência (1–10) *</span>
+                            <InputText class="micro-cadastro__input" autocomplete="off" @bind-Value="_cadPotencia" />
+                        </label>
+                        <label class="micro-cadastro__field">
+                            <span class="micro-cadastro__label">Tempo (s) *</span>
+                            <InputText class="micro-cadastro__input" autocomplete="off" @bind-Value="_cadTempoSegundos" />
+                        </label>
+                        <label class="micro-cadastro__field micro-cadastro__field--char">
+                            <span class="micro-cadastro__label">Carácter *</span>
+                            <InputText class="micro-cadastro__input micro-cadastro__input--char" maxlength="4" @bind-Value="_cadCaractere" />
+                        </label>
+                        <label class="micro-cadastro__field micro-cadastro__field--wide">
+                            <span class="micro-cadastro__label">Instruções (opcional)</span>
+                            <InputTextArea class="micro-cadastro__textarea" rows="2" @bind-Value="_cadInstrucoes" />
+                        </label>
+                    </div>
+                    <div class="micro-cadastro__actions">
+                        <button type="button" class="key key-mini" @onclick="SalvarProgramaPersonalizado" disabled="@CadastroDesabilitado">Guardar programa</button>
+                    </div>
+                    @if (!string.IsNullOrEmpty(_msgCadastro))
+                    {
+                        <div class="micro-cadastro__alert @(_cadastroErro ? "micro-cadastro__alert--erro" : "micro-cadastro__alert--ok")" role="status">@_msgCadastro</div>
+                    }
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private enum CampoDigitado { Tempo, Potencia }
+
+    private static readonly string[] Digitos = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+
+    private string _campoTempo = "";
+    private string _campoPotencia = "";
+    private string _idProgramaSelecionado = "";
+    private CampoDigitado _campoAtivo = CampoDigitado.Tempo;
+
+    private string _cadNome = "";
+    private string _cadAlimento = "";
+    private string _cadPotencia = "";
+    private string _cadTempoSegundos = "";
+    private string _cadCaractere = "";
+    private string _cadInstrucoes = "";
+    private string? _msgCadastro;
+    private bool _cadastroErro;
+
+    private CancellationTokenSource? _tickCts;
+
+    private string TextoEstadoLed => Servico.EstadoAtual switch
+    {
+        EstadoAquecimento.EmExecucao => "AQUECENDO",
+        EstadoAquecimento.Pausado => "PAUSA",
+        _ => "PRONTO"
+    };
+
+    private string LedEstadoClass => Servico.EstadoAtual switch
+    {
+        EstadoAquecimento.EmExecucao => "run",
+        EstadoAquecimento.Pausado => "pause",
+        _ => "idle"
+    };
+
+    private string CampoAtivoClass(CampoDigitado c) =>
+        _campoAtivo == c && !CamposTempoPotenciaDesabilitados ? "micro-field--ativo" : "";
+
+    private bool ModoProgramaAutomaticoOcioso =>
+        !string.IsNullOrEmpty(_idProgramaSelecionado) && Servico.EstadoAtual == EstadoAquecimento.Ocioso;
+
+    private bool CamposTempoPotenciaDesabilitados =>
+        Servico.EstadoAtual is EstadoAquecimento.EmExecucao or EstadoAquecimento.Pausado
+        || ModoProgramaAutomaticoOcioso;
+
+    private bool SeletorProgramaDesabilitado =>
+        Servico.EstadoAtual is EstadoAquecimento.EmExecucao or EstadoAquecimento.Pausado;
+
+    private bool TecladoDesabilitado => CamposTempoPotenciaDesabilitados;
+
+    private ProgramaPreDefinido? ProgramaPreSelecionado =>
+        Servico.ListarProgramasPreDefinidos().FirstOrDefault(p => p.Id == _idProgramaSelecionado);
+
+    private ProgramaPersonalizado? ProgramaPersSelecionado =>
+        RepositorioProgramas.ObterPorId(_idProgramaSelecionado);
+
+    private bool CadastroDesabilitado => SeletorProgramaDesabilitado;
+
+    private string ClasseBotaoProgramaAtivo(string id) =>
+        _idProgramaSelecionado == id ? "micro-prog-btn--ativo" : "";
+
+    private void SelecionarManual()
+    {
+        _idProgramaSelecionado = "";
+        AplicarSelecaoPrograma();
+    }
+
+    private void SelecionarProgramaPreDefinido(string id)
+    {
+        _idProgramaSelecionado = id;
+        AplicarSelecaoPrograma();
+    }
+
+    private void SelecionarProgramaPersonalizado(string id)
+    {
+        _idProgramaSelecionado = id;
+        AplicarSelecaoPrograma();
+    }
+
+    private void AplicarSelecaoPrograma()
+    {
+        Servico.LimparMensagemValidacao();
+
+        if (string.IsNullOrEmpty(_idProgramaSelecionado))
+        {
+            _campoTempo = "";
+            _campoPotencia = "";
+            return;
+        }
+
+        if (ProgramaPreSelecionado is { } pr)
+        {
+            _campoTempo = pr.DuracaoTotalSegundos.ToString();
+            _campoPotencia = pr.Potencia.ToString();
+            return;
+        }
+
+        if (ProgramaPersSelecionado is { } pe)
+        {
+            _campoTempo = pe.DuracaoTotalSegundos.ToString();
+            _campoPotencia = pe.Potencia.ToString();
+        }
+    }
+
+    private void RemoverProgramaPersonalizado(Guid id)
+    {
+        Servico.LimparMensagemValidacao();
+        _msgCadastro = null;
+        var lista = RepositorioProgramas.ObterTodos().Where(p => p.Id != id).ToList();
+        RepositorioProgramas.Salvar(lista);
+        if (_idProgramaSelecionado == id.ToString())
+            SelecionarManual();
+    }
+
+    private void SalvarProgramaPersonalizado()
+    {
+        Servico.LimparMensagemValidacao();
+        _msgCadastro = null;
+
+        if (!int.TryParse(_cadPotencia.Trim(), out var pot) || pot is < 1 or > 10)
+        {
+            _cadastroErro = true;
+            _msgCadastro = "Potência inválida (1 a 10).";
+            return;
+        }
+
+        if (!int.TryParse(_cadTempoSegundos.Trim(), out var seg)
+            || seg < ValidadorProgramaPersonalizado.SegundoMinimo
+            || seg > ValidadorProgramaPersonalizado.SegundoMaximo)
+        {
+            _cadastroErro = true;
+            _msgCadastro =
+                $"Tempo inválido ({ValidadorProgramaPersonalizado.SegundoMinimo}–{ValidadorProgramaPersonalizado.SegundoMaximo} s).";
+            return;
+        }
+
+        var z = _cadCaractere.Trim();
+        if (z.Length == 0)
+        {
+            _cadastroErro = true;
+            _msgCadastro = "Informe o carácter de aquecimento.";
+            return;
+        }
+
+        if (z.Length != 1)
+        {
+            _cadastroErro = true;
+            _msgCadastro = "Use um único carácter (um símbolo por programa).";
+            return;
+        }
+
+        var ch = z[0];
+
+        var novo = new ProgramaPersonalizado(
+            Guid.NewGuid(),
+            _cadNome.Trim(),
+            _cadAlimento.Trim(),
+            seg,
+            pot,
+            ch,
+            string.IsNullOrWhiteSpace(_cadInstrucoes) ? null : _cadInstrucoes.Trim());
+
+        var erro = ValidadorProgramaPersonalizado.Validar(novo, RegistroCaracteres);
+        if (erro != null)
+        {
+            _cadastroErro = true;
+            _msgCadastro = erro;
+            return;
+        }
+
+        var todos = RepositorioProgramas.ObterTodos().ToList();
+        todos.Add(novo);
+        RepositorioProgramas.Salvar(todos);
+
+        _cadNome = "";
+        _cadAlimento = "";
+        _cadPotencia = "";
+        _cadTempoSegundos = "";
+        _cadCaractere = "";
+        _cadInstrucoes = "";
+        _cadastroErro = false;
+        _msgCadastro = "Programa guardado.";
+    }
+
+    private string SubtituloBotaoIniciar
+    {
+        get
+        {
+            if (Servico.EstadoAtual == EstadoAquecimento.EmExecucao && !string.IsNullOrEmpty(_idProgramaSelecionado))
+                return "programa fixo: sem +30 s";
+            if (Servico.EstadoAtual == EstadoAquecimento.EmExecucao)
+                return "+30 s no aquecimento manual";
+            return "programa ou manual";
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        Servico.EstadoAlterado += AoServicoAlterado;
+    }
+
+    private void AoServicoAlterado(object? sender, EventArgs e)
+    {
+        _ = ReiniciarTicksAsync();
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void AoEditarCampo()
+    {
+        Servico.LimparMensagemValidacao();
+    }
+
+    private void AdicionarDigito(string d)
+    {
+        if (TecladoDesabilitado) return;
+        if (_campoAtivo == CampoDigitado.Tempo)
+            _campoTempo += d;
+        else
+            _campoPotencia += d;
+    }
+
+    private void ApagarUltimo()
+    {
+        if (TecladoDesabilitado) return;
+        if (_campoAtivo == CampoDigitado.Tempo && _campoTempo.Length > 0)
+            _campoTempo = _campoTempo[..^1];
+        else if (_campoAtivo == CampoDigitado.Potencia && _campoPotencia.Length > 0)
+            _campoPotencia = _campoPotencia[..^1];
+    }
+
+    private void IniciarOuAcrescentarOuRetomar()
+    {
+        Servico.LimparMensagemValidacao();
+        var tempoAntes = _campoTempo.Trim();
+        var potAntes = _campoPotencia.Trim();
+        var id = string.IsNullOrEmpty(_idProgramaSelecionado) ? null : _idProgramaSelecionado;
+
+        var ok = Servico.AcionarIniciar(_campoTempo, _campoPotencia, id);
+
+        if (ok)
+        {
+            if (Servico.PotenciaParaExibirNoCampo is int p)
+                _campoPotencia = p.ToString();
+
+            if (string.IsNullOrEmpty(id)
+                && string.IsNullOrEmpty(tempoAntes) && string.IsNullOrEmpty(potAntes))
+            {
+                _campoTempo = "30";
+                _campoPotencia = "10";
+            }
+        }
+    }
+
+    private void PausaOuCancelar()
+    {
+        Servico.LimparMensagemValidacao();
+        if (Servico.EstadoAtual == EstadoAquecimento.Ocioso)
+        {
+            _campoTempo = "";
+            _campoPotencia = "";
+            _idProgramaSelecionado = "";
+        }
+
+        Servico.AcionarPausaOuCancelar();
+    }
+
+    private async Task ReiniciarTicksAsync()
+    {
+        await PararTicksAsync();
+        if (Servico.EstadoAtual != EstadoAquecimento.EmExecucao)
+            return;
+
+        _tickCts = new CancellationTokenSource();
+        var token = _tickCts.Token;
+        _ = LoopTicksAsync(token);
+    }
+
+    private async Task PararTicksAsync()
+    {
+        if (_tickCts == null) return;
+        try
+        {
+            _tickCts.Cancel();
+        }
+        finally
+        {
+            _tickCts.Dispose();
+            _tickCts = null;
+        }
+
+        await Task.CompletedTask;
+    }
+
+    private async Task LoopTicksAsync(CancellationToken ct)
+    {
+        try
+        {
+            while (!ct.IsCancellationRequested && Servico.EstadoAtual == EstadoAquecimento.EmExecucao)
+            {
+                await Task.Delay(1000, ct);
+                Servico.ProcessarTick();
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // ignorado
+        }
+    }
+
+    public void Dispose()
+    {
+        Servico.EstadoAlterado -= AoServicoAlterado;
+        _tickCts?.Cancel();
+        _tickCts?.Dispose();
+    }
+}

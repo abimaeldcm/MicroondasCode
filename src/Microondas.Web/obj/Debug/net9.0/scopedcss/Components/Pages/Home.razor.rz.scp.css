@@ -1,0 +1,685 @@
+/* Painel tipo aparelho de cozinha — escopo do componente Home */
+
+.micro-page[b-uyfcm0jaja] {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem 2rem;
+    background: radial-gradient(ellipse 120% 80% at 50% 0%, #3d4451 0%, #1a1d24 45%, #0f1115 100%);
+    font-family: "Chakra Petch", system-ui, sans-serif;
+}
+
+.micro-chassis[b-uyfcm0jaja] {
+    position: relative;
+    width: 100%;
+    max-width: 28rem;
+    background: linear-gradient(165deg, #5c636e 0%, #3d4249 18%, #2b2f36 50%, #25282e 100%);
+    border-radius: 12px;
+    padding: 0.65rem 0.85rem 1.1rem;
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.35),
+        0 12px 28px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.35);
+    border: 1px solid #1e2128;
+}
+
+.micro-handle[b-uyfcm0jaja] {
+    position: absolute;
+    right: 0.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.55rem;
+    height: 42%;
+    max-height: 11rem;
+    background: linear-gradient(90deg, #2a2d34, #4a505a, #2a2d34);
+    border-radius: 3px;
+    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.micro-brand[b-uyfcm0jaja] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.35rem 0.6rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    margin-bottom: 0.45rem;
+}
+
+.micro-brand__logo[b-uyfcm0jaja] {
+    color: #c45c26;
+    font-size: 1.35rem;
+    text-shadow: 0 0 8px rgba(196, 92, 38, 0.45);
+    line-height: 1;
+}
+
+.micro-brand__text[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.micro-brand__text strong[b-uyfcm0jaja] {
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
+    color: #e8eaed;
+    font-weight: 600;
+}
+
+.micro-brand__text small[b-uyfcm0jaja] {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: #8f96a3;
+    text-transform: uppercase;
+}
+
+.micro-bezel[b-uyfcm0jaja] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.micro-control-deck[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.micro-lcd[b-uyfcm0jaja] {
+    background: linear-gradient(180deg, #0d1f14 0%, #071208 50%, #050a06 100%);
+    border: 3px solid #1a2520;
+    border-radius: 6px;
+    padding: 0.55rem 0.65rem 0.65rem;
+    box-shadow:
+        inset 0 2px 12px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.micro-lcd__header[b-uyfcm0jaja] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.45rem;
+}
+
+.micro-program-grid[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+}
+
+.micro-program-label[b-uyfcm0jaja] {
+    font-size: 0.52rem;
+    letter-spacing: 0.2em;
+    color: rgba(74, 222, 128, 0.55);
+    margin: 0;
+    font-weight: 600;
+}
+
+.micro-program-buttons[b-uyfcm0jaja] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+}
+
+.micro-prog-btn[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    min-height: 2.65rem;
+    padding: 0.32rem 0.28rem;
+    border: 1px solid rgba(74, 222, 128, 0.22);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: "Chakra Petch", sans-serif;
+    background: rgba(0, 0, 0, 0.42);
+    color: #a7f3d0;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.micro-prog-btn:hover:not(:disabled)[b-uyfcm0jaja] {
+    border-color: rgba(74, 222, 128, 0.45);
+    background: rgba(74, 222, 128, 0.08);
+}
+
+.micro-prog-btn:focus[b-uyfcm0jaja] {
+    outline: none;
+    border-color: rgba(74, 222, 128, 0.65);
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.18);
+}
+
+.micro-prog-btn:disabled[b-uyfcm0jaja] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.micro-prog-btn--ativo[b-uyfcm0jaja] {
+    border-color: rgba(74, 222, 128, 0.7);
+    background: rgba(74, 222, 128, 0.14);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.35), inset 0 0 12px rgba(74, 222, 128, 0.06);
+}
+
+.micro-prog-btn__name[b-uyfcm0jaja] {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.micro-prog-btn__meta[b-uyfcm0jaja] {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.03em;
+    color: rgba(74, 222, 128, 0.65);
+    line-height: 1.1;
+}
+
+.micro-prog-btn-wrap[b-uyfcm0jaja] {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.micro-prog-btn-wrap .micro-prog-btn[b-uyfcm0jaja] {
+    flex: 1;
+    min-width: 0;
+}
+
+.micro-prog-btn--personalizado .micro-prog-btn__name[b-uyfcm0jaja] {
+    font-style: italic;
+}
+
+.micro-prog-remove[b-uyfcm0jaja] {
+    flex: 0 0 1.65rem;
+    margin-left: 0.2rem;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-radius: 4px;
+    background: rgba(127, 29, 29, 0.35);
+    color: #fecaca;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    font-weight: 700;
+    transition: background 0.12s ease, opacity 0.12s ease;
+}
+
+.micro-prog-remove:hover:not(:disabled)[b-uyfcm0jaja] {
+    background: rgba(185, 28, 28, 0.45);
+}
+
+.micro-prog-remove:disabled[b-uyfcm0jaja] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.micro-instructions[b-uyfcm0jaja] {
+    margin: 0 0 0.55rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(74, 222, 128, 0.12);
+    max-height: 6rem;
+    overflow-y: auto;
+}
+
+.micro-instructions__title[b-uyfcm0jaja] {
+    display: block;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: rgba(74, 222, 128, 0.75);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.micro-instructions__text[b-uyfcm0jaja] {
+    margin: 0;
+    font-size: 0.62rem;
+    line-height: 1.45;
+    color: rgba(167, 243, 208, 0.82);
+}
+
+.micro-instructions__nome-pers[b-uyfcm0jaja] {
+    font-style: italic;
+}
+
+.micro-instructions__text--muted[b-uyfcm0jaja] {
+    color: rgba(107, 114, 128, 0.95);
+    font-style: italic;
+}
+
+.micro-cadastro[b-uyfcm0jaja] {
+    margin-top: 0.5rem;
+    padding: 0.55rem 0.5rem 0.6rem;
+    background: linear-gradient(180deg, #252a32 0%, #1a1e24 100%);
+    border-radius: 8px;
+    border: 1px solid #2d323b;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.micro-cadastro__titulo[b-uyfcm0jaja] {
+    margin: 0 0 0.45rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c4c9d1;
+    font-weight: 600;
+}
+
+.micro-cadastro__grid[b-uyfcm0jaja] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 0.5rem;
+}
+
+.micro-cadastro__field[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.micro-cadastro__field--char[b-uyfcm0jaja] {
+    grid-column: span 1;
+}
+
+.micro-cadastro__field--wide[b-uyfcm0jaja] {
+    grid-column: 1 / -1;
+}
+
+.micro-cadastro__label[b-uyfcm0jaja] {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.micro-cadastro__input[b-uyfcm0jaja],
+.micro-cadastro__textarea[b-uyfcm0jaja] {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.72rem;
+    color: #e5e7eb;
+    background: rgba(15, 17, 21, 0.9);
+    border: 1px solid #3d4450;
+    border-radius: 4px;
+    padding: 0.35rem 0.45rem;
+    width: 100%;
+}
+
+.micro-cadastro__input--char[b-uyfcm0jaja] {
+    max-width: 4rem;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.micro-cadastro__textarea[b-uyfcm0jaja] {
+    resize: vertical;
+    min-height: 2.5rem;
+}
+
+.micro-cadastro__actions[b-uyfcm0jaja] {
+    margin-top: 0.45rem;
+}
+
+.key-mini[b-uyfcm0jaja] {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: #e5e7eb;
+    background: linear-gradient(180deg, #4b5563 0%, #374151 100%);
+    border: 1px solid #1f2937;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 600;
+    box-shadow: 0 2px 0 #111827;
+}
+
+.key-mini:hover:not(:disabled)[b-uyfcm0jaja] {
+    filter: brightness(1.06);
+}
+
+.key-mini:disabled[b-uyfcm0jaja] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.micro-cadastro__alert[b-uyfcm0jaja] {
+    margin-top: 0.45rem;
+    padding: 0.35rem 0.45rem;
+    font-size: 0.65rem;
+    border-radius: 4px;
+    line-height: 1.35;
+}
+
+.micro-cadastro__alert--erro[b-uyfcm0jaja] {
+    color: #fecaca;
+    background: rgba(127, 29, 29, 0.35);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.micro-cadastro__alert--ok[b-uyfcm0jaja] {
+    color: #bbf7d0;
+    background: rgba(20, 83, 45, 0.35);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.micro-lcd__title[b-uyfcm0jaja] {
+    font-size: 0.58rem;
+    letter-spacing: 0.35em;
+    color: rgba(74, 222, 128, 0.45);
+    font-weight: 600;
+}
+
+.micro-led[b-uyfcm0jaja] {
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    padding: 0.2rem 0.45rem;
+    border-radius: 3px;
+    font-family: "Share Tech Mono", monospace;
+    font-weight: 600;
+}
+
+.micro-led--idle[b-uyfcm0jaja] {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.2);
+}
+
+.micro-led--run[b-uyfcm0jaja] {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.15);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+    animation: pulse-led-b-uyfcm0jaja 1.2s ease-in-out infinite;
+}
+
+.micro-led--pause[b-uyfcm0jaja] {
+    color: #fb923c;
+    background: rgba(251, 146, 60, 0.18);
+}
+
+@keyframes pulse-led-b-uyfcm0jaja {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+}
+
+.micro-fields[b-uyfcm0jaja] {
+    display: grid;
+    grid-template-columns: 1fr 5.5rem;
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+}
+
+.micro-field[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.micro-field--ativo[b-uyfcm0jaja] {
+    background: rgba(74, 222, 128, 0.08);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.35);
+}
+
+.micro-field label[b-uyfcm0jaja] {
+    font-size: 0.52rem;
+    letter-spacing: 0.18em;
+    color: rgba(74, 222, 128, 0.55);
+    margin: 0;
+    font-weight: 600;
+}
+
+.micro-field[b-uyfcm0jaja]  .lcd-input {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    color: #4ade80;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 4px;
+    padding: 0.35rem 0.5rem;
+    width: 100%;
+    text-shadow: 0 0 6px rgba(74, 222, 128, 0.35);
+}
+
+.micro-field[b-uyfcm0jaja]  .lcd-input:focus {
+    outline: none;
+    border-color: rgba(74, 222, 128, 0.65);
+    box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.2);
+}
+
+.micro-field[b-uyfcm0jaja]  .lcd-input:disabled {
+    opacity: 0.55;
+    color: #86efac;
+}
+
+.micro-countdown[b-uyfcm0jaja] {
+    text-align: center;
+    padding: 0.35rem 0;
+    border-top: 1px solid rgba(74, 222, 128, 0.15);
+    border-bottom: 1px solid rgba(74, 222, 128, 0.12);
+}
+
+.micro-countdown__value[b-uyfcm0jaja] {
+    display: block;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: #4ade80;
+    text-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+    letter-spacing: 0.12em;
+}
+
+.micro-countdown__value--dim[b-uyfcm0jaja] {
+    color: rgba(74, 222, 128, 0.35);
+    text-shadow: none;
+}
+
+.micro-countdown__hint[b-uyfcm0jaja] {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: rgba(74, 222, 128, 0.4);
+    text-transform: uppercase;
+}
+
+.micro-lcd__alert[b-uyfcm0jaja] {
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.45rem;
+    font-size: 0.68rem;
+    line-height: 1.3;
+    color: #fecaca;
+    background: rgba(127, 29, 29, 0.35);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 4px;
+}
+
+.micro-keypad-hint[b-uyfcm0jaja] {
+    font-size: 0.62rem;
+    color: #9ca3af;
+    text-align: center;
+    letter-spacing: 0.06em;
+}
+
+.micro-keypad-hint strong[b-uyfcm0jaja] {
+    color: #d1d5db;
+}
+
+.micro-keypad[b-uyfcm0jaja] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+}
+
+.key[b-uyfcm0jaja] {
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 600;
+    transition: transform 0.06s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.key:disabled[b-uyfcm0jaja] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.key-num[b-uyfcm0jaja] {
+    aspect-ratio: 1.25;
+    font-size: 1.15rem;
+    color: #e5e7eb;
+    background: linear-gradient(180deg, #4b5563 0%, #374151 45%, #2d3238 100%);
+    box-shadow:
+        0 2px 0 #1f2937,
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid #1f242c;
+}
+
+.key-num:active:not(:disabled)[b-uyfcm0jaja] {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 #1f2937;
+}
+
+.key-back[b-uyfcm0jaja] {
+    grid-column: span 3;
+    padding: 0.45rem;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    background: linear-gradient(180deg, #404958 0%, #323a46 100%);
+    border: 1px solid #242a33;
+    box-shadow: 0 2px 0 #1a1f26, inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.key-back:active:not(:disabled)[b-uyfcm0jaja] {
+    transform: translateY(2px);
+}
+
+.micro-actions[b-uyfcm0jaja] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+}
+
+.key-start[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    padding: 0.55rem 0.35rem;
+    background: linear-gradient(180deg, #22c55e 0%, #15803d 55%, #14532d 100%);
+    color: #ecfdf5;
+    border: 1px solid #166534;
+    box-shadow:
+        0 3px 0 #0f3d21,
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.key-start:active[b-uyfcm0jaja] {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #0f3d21;
+}
+
+.key-start__main[b-uyfcm0jaja] {
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+}
+
+.key-start__sub[b-uyfcm0jaja] {
+    font-size: 0.52rem;
+    opacity: 0.88;
+    letter-spacing: 0.04em;
+}
+
+.key-stop[b-uyfcm0jaja] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    padding: 0.55rem 0.35rem;
+    background: linear-gradient(180deg, #f59e0b 0%, #d97706 45%, #b45309 100%);
+    color: #fffbeb;
+    border: 1px solid #92400e;
+    box-shadow:
+        0 3px 0 #713f12,
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.key-stop:active[b-uyfcm0jaja] {
+    transform: translateY(2px);
+}
+
+.key-stop__main[b-uyfcm0jaja] {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.key-stop__sub[b-uyfcm0jaja] {
+    font-size: 0.48rem;
+    opacity: 0.9;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.micro-tape[b-uyfcm0jaja] {
+    margin-top: 0.15rem;
+    padding: 0.45rem 0.5rem;
+    background: linear-gradient(180deg, #1e2430 0%, #161b24 100%);
+    border-radius: 6px;
+    border: 1px solid #0f1218;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+    max-height: 7.5rem;
+    overflow-y: auto;
+}
+
+.micro-tape__label[b-uyfcm0jaja] {
+    display: block;
+    font-size: 0.48rem;
+    letter-spacing: 0.35em;
+    color: #6b7280;
+    margin-bottom: 0.25rem;
+}
+
+.micro-tape__text[b-uyfcm0jaja] {
+    margin: 0;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: #9ca3af;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@media (max-width: 400px) {
+    .micro-fields[b-uyfcm0jaja] {
+        grid-template-columns: 1fr 4.5rem;
+    }
+
+    .micro-program-buttons[b-uyfcm0jaja] {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .micro-countdown__value[b-uyfcm0jaja] {
+        font-size: 1.65rem;
+    }
+
+    .micro-handle[b-uyfcm0jaja] {
+        height: 38%;
+    }
+}

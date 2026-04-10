@@ -1,0 +1,11 @@
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\bin\Debug\net9.0\Microondas.Dominio.deps.json
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\bin\Debug\net9.0\Microondas.Dominio.dll
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\bin\Debug\net9.0\Microondas.Dominio.pdb
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\Microondas.Dominio.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\Microondas.Dominio.AssemblyInfoInputs.cache
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\Microondas.Dominio.AssemblyInfo.cs
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\Microondas.Dominio.csproj.CoreCompileInputs.cache
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\Microondas.Dominio.dll
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\refint\Microondas.Dominio.dll
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\Microondas.Dominio.pdb
+c:\Users\Abimael Mendes\Documents\tests\Microondas\src\Microondas.Dominio\obj\Debug\net9.0\ref\Microondas.Dominio.dll
